@@ -6,8 +6,8 @@ import { progress, recordAnswer } from '../composables/useProgress.js'
 import QuestionCard from '../components/QuestionCard.vue'
 
 const presets = [
-  { size: 50, minutes: 57, pass: 43, en: 'Full test', tr: 'Tam sınav' },
-  { size: 30, minutes: 34, pass: 26, en: 'Short test (like the playlist videos)', tr: 'Kısa test (videolardaki gibi)' }
+  { size: 50, minutes: 57, pass: 43, en: 'Full test' },
+  { size: 30, minutes: 34, pass: 26, en: 'Short test (like the playlist videos)' }
 ]
 
 const stage = ref('setup') // setup | exam | result
@@ -87,21 +87,20 @@ onBeforeUnmount(() => clearInterval(timer))
 <template>
   <!-- Setup -->
   <div v-if="stage === 'setup'">
-    <h1>Mock test · Deneme sınavı</h1>
+    <h1>Mock test</h1>
     <p class="muted" style="max-width: 64ch">
-      Like the real DVSA test: questions from every topic, no feedback until the end, flag questions and go back. You need 43 out of 50 to pass. ·
-      Gerçek sınav gibi: tüm konulardan sorular, sonuna kadar geri bildirim yok, soruları işaretleyip geri dönebilirsiniz. Geçmek için 50'de 43 gerekir.
+      Like the real DVSA test: questions from every topic, no feedback until the end, flag questions and go back. You need 43 out of 50 to pass.
     </p>
     <div class="grid cols-2" style="margin-top: 18px">
       <div v-for="p in presets" :key="p.size" class="panel">
         <h2 class="num">{{ p.size }} questions</h2>
-        <p class="small">{{ p.en }} · {{ p.tr }}</p>
+        <p class="small">{{ p.en }}</p>
         <p class="num"><b>{{ p.minutes }} min</b> · pass mark <b>{{ p.pass }}/{{ p.size }}</b></p>
-        <button class="btn" :class="{ green: p.size === 50 }" @click="start(p)">Start · Başla</button>
+        <button class="btn" :class="{ green: p.size === 50 }" @click="start(p)">Start</button>
       </div>
     </div>
     <section v-if="progress.exams.length" class="section">
-      <h2>Your results · Sonuçlarınız</h2>
+      <h2>Your results</h2>
       <div class="scroll">
         <table>
           <thead><tr><th>Date</th><th>Questions</th><th>Score</th><th>Result</th><th>Time</th></tr></thead>
@@ -149,17 +148,16 @@ onBeforeUnmount(() => clearInterval(timer))
       <button v-else class="btn green" @click="confirmEnd = true">Review &amp; finish</button>
     </div>
     <p style="margin-top: 18px">
-      <button class="btn small ghost" @click="confirmEnd = true">End test · Bitir</button>
+      <button class="btn small ghost" @click="confirmEnd = true">End test</button>
     </p>
     <div v-if="confirmEnd" class="panel" style="max-width: 760px" role="alertdialog" aria-label="Finish test">
       <p>
         <b>Finish the test?</b> You have answered {{ answeredCount }} of {{ items.length }}.
         <span v-if="flaggedIn.length"> {{ flaggedIn.length }} flagged.</span>
-        · Sınavı bitirmek istiyor musunuz?
       </p>
       <div class="row">
-        <button class="btn green" @click="finish">Yes, finish · Bitir</button>
-        <button class="btn ghost" @click="confirmEnd = false">Keep going · Devam</button>
+        <button class="btn green" @click="finish">Yes, finish</button>
+        <button class="btn ghost" @click="confirmEnd = false">Keep going</button>
         <button v-if="flaggedIn.length" class="btn ghost" @click="go(flaggedIn[0]); confirmEnd = false">Go to flagged</button>
       </div>
     </div>
@@ -169,11 +167,11 @@ onBeforeUnmount(() => clearInterval(timer))
   <div v-else>
     <p class="muted">{{ preset.en }} · {{ preset.size }} questions</p>
     <div class="result-big num" :class="passed ? 'pass' : 'fail'">{{ score }}/{{ items.length }}</div>
-    <h2 :class="passed ? 'pass' : 'fail'" style="margin-top: 8px">{{ passed ? 'Pass — well done! · Geçtiniz!' : 'Not a pass yet · Henüz geçmedi' }}</h2>
+    <h2 :class="passed ? 'pass' : 'fail'" style="margin-top: 8px">{{ passed ? 'Pass — well done!' : 'Not a pass yet' }}</h2>
     <p class="muted">Pass mark {{ preset.pass }}. Time used {{ Math.round(elapsed / 60) }} of {{ preset.minutes }} minutes.</p>
 
     <section class="section">
-      <h2>By topic · Konu bazında</h2>
+      <h2>By topic</h2>
       <div class="stack-sm" style="max-width: 760px">
         <div v-for="t in byTopic" :key="t.id" class="row" style="flex-wrap: nowrap">
           <router-link :to="'/topics/' + t.id" style="flex: 0 0 46%; min-width: 0">J{{ t.n }} {{ t.en }}</router-link>
@@ -184,13 +182,13 @@ onBeforeUnmount(() => clearInterval(timer))
     </section>
 
     <div class="row section">
-      <button class="btn" @click="start(preset)">New mock test · Yeni deneme</button>
-      <router-link class="btn ghost" to="/review">Practise mistakes · Hatalarım</router-link>
+      <button class="btn" @click="start(preset)">New mock test</button>
+      <router-link class="btn ghost" to="/review">Practise mistakes</router-link>
     </div>
 
     <section class="section">
       <div class="row between">
-        <h2 style="margin: 0">Review · İnceleme</h2>
+        <h2 style="margin: 0">Review</h2>
         <div class="chips">
           <button class="chip" :class="{ on: reviewFilter === 'wrong' }" @click="reviewFilter = 'wrong'">Wrong ({{ items.length - score }})</button>
           <button class="chip" :class="{ on: reviewFilter === 'all' }" @click="reviewFilter = 'all'">All</button>

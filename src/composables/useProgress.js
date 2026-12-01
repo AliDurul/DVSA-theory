@@ -28,8 +28,7 @@ export const progress = reactive({
   // lesson ids read
   lessonsRead: saved.lessonsRead || [],
   // sign id -> { seen, correct }
-  signs: saved.signs || {},
-  lang: saved.lang || 'both' // 'tr' | 'en' | 'both' for explanations
+  signs: saved.signs || {}
 })
 
 watch(

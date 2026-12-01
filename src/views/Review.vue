@@ -28,25 +28,24 @@ const byTopic = computed(() => {
 
 <template>
   <div v-if="!which">
-    <h1>Mistakes &amp; flagged · Hatalarım</h1>
+    <h1>Mistakes &amp; flagged</h1>
     <p class="muted" style="max-width: 62ch">
-      Every question you get wrong is saved here. Answer it correctly and it leaves the list. ·
-      Yanlış yaptığınız her soru burada saklanır. Doğru cevaplayınca listeden çıkar.
+      Every question you get wrong is saved here. Answer it correctly and it leaves the list.
     </p>
     <div class="grid cols-2" style="margin-top: 16px">
       <div class="panel">
         <h2 class="num">{{ mistakes.length }} to fix</h2>
-        <p class="small muted">Questions answered wrong · Yanlış cevaplananlar</p>
-        <button class="btn" :disabled="!mistakes.length" @click="start('mistakes')">Practise mistakes · Çöz</button>
+        <p class="small muted">Questions answered wrong</p>
+        <button class="btn" :disabled="!mistakes.length" @click="start('mistakes')">Practise mistakes</button>
       </div>
       <div class="panel">
         <h2 class="num">{{ flagged.length }} flagged</h2>
-        <p class="small muted">Questions you marked with ⚐ · İşaretledikleriniz</p>
-        <button class="btn" :disabled="!flagged.length" @click="start('flagged')">Practise flagged · Çöz</button>
+        <p class="small muted">Questions you marked with ⚐</p>
+        <button class="btn" :disabled="!flagged.length" @click="start('flagged')">Practise flagged</button>
       </div>
     </div>
     <section v-if="byTopic.length" class="section">
-      <h2>Where the mistakes are · Hatalar nerede</h2>
+      <h2>Where the mistakes are</h2>
       <div class="stack-sm">
         <div v-for="[t, n] in byTopic" :key="t" class="row between card" style="padding: 10px 14px">
           <router-link :to="'/topics/' + t">J{{ topicById[t].n }} {{ topicById[t].en }}</router-link>
@@ -54,11 +53,11 @@ const byTopic = computed(() => {
         </div>
       </div>
     </section>
-    <p v-if="!mistakes.length && !flagged.length" class="section muted">Nothing here yet — start with a topic or a mock test. · Henüz bir şey yok.</p>
+    <p v-if="!mistakes.length && !flagged.length" class="section muted">Nothing here yet — start with a topic or a mock test.</p>
 
     <section class="section">
-      <h2>Reset · Sıfırla</h2>
-      <p class="small muted">Progress is saved only in this browser on this device. · İlerleme sadece bu cihazdaki tarayıcıda saklanır.</p>
+      <h2>Reset</h2>
+      <p class="small muted">Progress is saved only in this browser on this device.</p>
       <button v-if="!askReset" class="btn ghost small" @click="askReset = true">Reset all progress</button>
       <div v-else class="row">
         <span class="small">Delete all answers, mistakes and mock results?</span>

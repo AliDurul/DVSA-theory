@@ -1,6 +1,5 @@
 <script setup>
 import { useRoute } from 'vue-router'
-import { progress } from './composables/useProgress.js'
 
 const route = useRoute()
 
@@ -13,14 +12,14 @@ const icons = {
 }
 
 const nav = [
-  { to: '/', en: 'Home', tr: 'Ana sayfa', icon: 'home' },
-  { to: '/topics', en: 'Topics', tr: 'Konular', icon: 'topics', match: ['/topics', '/practice'] },
-  { to: '/mock', en: 'Mock test', tr: 'Deneme', icon: 'mock' },
-  { to: '/signs', en: 'Signs', tr: 'İşaretler', icon: 'signs' },
-  { to: '/review', en: 'Mistakes', tr: 'Hatalarım' },
-  { to: '/hazard', en: 'Hazard perception', tr: 'Tehlike algısı' },
-  { to: '/guide', en: 'Exam guide & tables', tr: 'Sınav rehberi' },
-  { to: '/sources', en: 'Sources', tr: 'Kaynaklar' }
+  { to: '/', en: 'Home', icon: 'home' },
+  { to: '/topics', en: 'Topics', icon: 'topics', match: ['/topics', '/practice'] },
+  { to: '/mock', en: 'Mock test', icon: 'mock' },
+  { to: '/signs', en: 'Signs', icon: 'signs' },
+  { to: '/review', en: 'Mistakes' },
+  { to: '/hazard', en: 'Hazard perception' },
+  { to: '/guide', en: 'Exam guide & tables' },
+  { to: '/sources', en: 'Sources' }
 ]
 
 const tabs = [
@@ -28,11 +27,10 @@ const tabs = [
   nav[1],
   nav[2],
   nav[3],
-  { to: '/guide', en: 'More', tr: 'Daha', icon: 'more', match: ['/guide', '/review', '/hazard', '/sources'] }
+  { to: '/guide', en: 'More', icon: 'more', match: ['/guide', '/review', '/hazard', '/sources'] }
 ]
 
 const isActive = (item) => item.match && item.match.some((p) => route.path.startsWith(p))
-const label = (item) => (progress.lang === 'en' ? item.en : item.tr)
 </script>
 
 <template>
@@ -40,24 +38,13 @@ const label = (item) => (progress.lang === 'en' ? item.en : item.tr)
     <aside class="rail" aria-label="Main navigation">
       <router-link to="/" class="brand"><span class="brand-mark">L</span>Theory Test Route</router-link>
       <router-link v-for="item in nav" :key="item.to" :to="item.to" class="nav" :class="{ active: isActive(item) }">
-        {{ label(item) }}
+        {{ item.en }}
       </router-link>
       <div class="spacer"></div>
-      <p class="small" style="color: #dbe6f5; margin: 0 6px 6px">Açıklama dili / Explanations</p>
-      <div class="langswitch" role="group" aria-label="Explanation language">
-        <button :class="{ on: progress.lang === 'tr' }" @click="progress.lang = 'tr'">TR</button>
-        <button :class="{ on: progress.lang === 'both' }" @click="progress.lang = 'both'">TR+EN</button>
-        <button :class="{ on: progress.lang === 'en' }" @click="progress.lang = 'en'">EN</button>
-      </div>
     </aside>
 
     <header class="topbar">
       <router-link to="/" class="brand"><span class="brand-mark">L</span>Theory Route</router-link>
-      <div class="langswitch" role="group" aria-label="Explanation language">
-        <button :class="{ on: progress.lang === 'tr' }" @click="progress.lang = 'tr'">TR</button>
-        <button :class="{ on: progress.lang === 'both' }" @click="progress.lang = 'both'">2</button>
-        <button :class="{ on: progress.lang === 'en' }" @click="progress.lang = 'en'">EN</button>
-      </div>
     </header>
 
     <main class="main">
@@ -67,7 +54,7 @@ const label = (item) => (progress.lang === 'en' ? item.en : item.tr)
     <nav class="tabbar" aria-label="Tabs">
       <router-link v-for="t in tabs" :key="t.en" :to="t.to" :class="{ active: isActive(t) }">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="icons[t.icon]" /></svg>
-        {{ label(t) }}
+        {{ t.en }}
       </router-link>
     </nav>
   </div>

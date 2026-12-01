@@ -18,7 +18,7 @@ for (const s of signs) {
   if (seenSign.has(s.id)) err(`duplicate sign id ${s.id}`)
   seenSign.add(s.id)
   if (!signGroups.some((g) => g.id === s.group)) err(`sign ${s.id}: unknown group ${s.group}`)
-  if (!s.en || !s.tr) err(`sign ${s.id}: missing text`)
+  if (!s.en) err(`sign ${s.id}: missing text`)
   if (!existsSync(imgPath(s.id))) err(`sign ${s.id}: image missing (run scripts/prepare-signs.py)`)
 }
 
@@ -27,7 +27,7 @@ const seen = new Set()
 for (const q of questions) {
   if (seen.has(q.id)) err(`duplicate question id ${q.id}`)
   seen.add(q.id)
-  if (!q.q || !q.en || !q.tr) err(`${q.id}: missing question or explanation`)
+  if (!q.q || !q.en) err(`${q.id}: missing question or explanation`)
   if (!Array.isArray(q.o) || q.o.length !== 4) err(`${q.id}: needs exactly 4 options`)
   if (new Set(q.o).size !== q.o.length) err(`${q.id}: duplicate options`)
   const answers = Array.isArray(q.a) ? q.a : [q.a]
@@ -44,7 +44,7 @@ for (const t of topics) {
     continue
   }
   if (!l.sections?.length) err(`lesson ${t.id}: no sections`)
-  for (const s of l.sections || []) for (const p of s.p) if (p.length !== 2 || !p[0] || !p[1]) err(`lesson ${t.id}: bad paragraph in "${s.h[0]}"`)
+  for (const s of l.sections || []) for (const p of s.p) if (typeof p !== 'string' || !p) err(`lesson ${t.id}: bad paragraph in "${s.h}"`)
   for (const id of l.signs || []) if (!signIds.has(id)) err(`lesson ${t.id}: unknown sign ${id}`)
   const n = questionsByTopic[t.id].length
   if (n < 15) err(`topic ${t.id}: only ${n} questions`)

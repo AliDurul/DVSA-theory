@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "UK (DVSA) car theory test study app: lessons, practice, mock tests and road signs, with Turkish explanations.",
+  "description": "UK (DVSA) car theory test study app: lessons, practice, mock tests and road signs.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -63,8 +63,8 @@ function retryWrong() {
     <QuestionCard :key="current.id + i" v-model:picked="picked" :q="current" mode="practice" :revealed="revealed" @submit="submit" />
 
     <div class="row" style="margin-top: 16px">
-      <button v-if="!revealed && current.multi" class="btn" :disabled="picked.length !== current.correct.length" @click="submit(picked)">Check · Kontrol et</button>
-      <button v-if="revealed" class="btn" @click="next">{{ i + 1 >= items.length ? 'See results · Sonuç' : 'Next · Sonraki' }} →</button>
+      <button v-if="!revealed && current.multi" class="btn" :disabled="picked.length !== current.correct.length" @click="submit(picked)">Check</button>
+      <button v-if="revealed" class="btn" @click="next">{{ i + 1 >= items.length ? 'See results' : 'Next' }} →</button>
     </div>
   </section>
 
@@ -73,16 +73,16 @@ function retryWrong() {
     <div class="result-big num" :class="score / items.length >= 0.86 ? 'pass' : 'fail'">{{ score }}/{{ items.length }}</div>
     <p style="margin-top: 8px">
       {{ Math.round((score / items.length) * 100) }}% ·
-      <span v-if="score / items.length >= 0.86">Test standard reached (86% = 43/50). Sınav seviyesindesiniz.</span>
-      <span v-else>The real test needs 86% (43/50). Gerçek sınav için %86 gerekir — yanlışları tekrar edin.</span>
+      <span v-if="score / items.length >= 0.86">Test standard reached (86% = 43/50).</span>
+      <span v-else>The real test needs 86% (43/50). Retry the ones you got wrong.</span>
     </p>
     <div class="row" style="margin: 16px 0 24px">
-      <button v-if="score < items.length" class="btn" @click="retryWrong">Retry wrong ones · Yanlışları tekrar çöz</button>
-      <button class="btn ghost" @click="emit('restart')">New set · Yeni set</button>
-      <router-link class="btn ghost" to="/topics">All topics · Konular</router-link>
+      <button v-if="score < items.length" class="btn" @click="retryWrong">Retry wrong ones</button>
+      <button class="btn ghost" @click="emit('restart')">New set</button>
+      <router-link class="btn ghost" to="/topics">All topics</router-link>
     </div>
     <details>
-      <summary><b>Review answers · Cevapları incele</b></summary>
+      <summary><b>Review answers</b></summary>
       <div class="stack-sm" style="margin-top: 14px">
         <div v-for="(r, n) in results" :key="n" class="card">
           <QuestionCard :q="r.q" :picked="r.picked" mode="review" :number="String(n + 1)" />

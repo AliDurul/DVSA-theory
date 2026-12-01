@@ -57,7 +57,6 @@ function signQuestions() {
       a: 0,
       img: s.id,
       en: s.en + '.',
-      tr: s.tr + '.',
       generated: true
     }
   })

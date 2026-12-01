@@ -1,12 +1,11 @@
 # Theory Test Route — UK car theory test study app
 
-A responsive web app for preparing for the UK (DVSA) car theory test, with lessons and
-explanations in **English and Turkish**.
+A responsive web app for preparing for the UK (DVSA) car theory test.
 
 - **14 topic lessons**: every DVSA category (Alertness → Vehicle loading). Each lesson has key facts,
   Highway Code rule numbers, a test tip and related signs.
 - **470 practice questions**. 329 are original multiple-choice questions written from The Highway Code.
-  The other 141 are "What does this sign mean?" questions. Every answer has an explanation in English and Turkish.
+  The other 141 are "What does this sign mean?" questions. Every answer has an explanation.
 - **Mock tests**: 50 questions / 57 minutes / pass mark 43, spread across all 14 topics. You can flag
   questions, jump between them and review them at the end. Results are broken down by topic.
   There is also a 30-question short version.
@@ -45,9 +44,9 @@ npm run validate      # check the question/lesson/sign data
 
 ```
 src/data/topics.js          14 DVSA topics (+ matching playlist video)
-src/data/lessons/           lesson text, [English, Turkish] pairs
+src/data/lessons/           lesson text
 src/data/questions/         one file per topic; index.js builds mock tests and sign questions
-src/data/signs.js           sign list with DfT diagram numbers and EN/TR meanings
+src/data/signs.js           sign list with DfT diagram numbers and meanings
 src/assets/signs/           sign images
 src/views/                  Home, Topics, Lesson, Practice, Mock, Signs, Review, Hazard, Guide, Sources
 scripts/validate-data.mjs   data checks

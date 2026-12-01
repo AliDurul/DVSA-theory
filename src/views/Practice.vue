@@ -44,17 +44,17 @@ function restart() {
 
 <template>
   <div v-if="!started">
-    <h1>Practice · Alıştırma</h1>
-    <p class="muted">Instant feedback with an explanation after every question. · Her sorudan sonra anında açıklama.</p>
+    <h1>Practice</h1>
+    <p class="muted">Instant feedback with an explanation after every question.</p>
     <div class="panel" style="max-width: 640px">
-      <label for="psize"><b>Number of questions · Soru sayısı</b></label>
+      <label for="psize"><b>Number of questions</b></label>
       <div class="chips" style="margin: 8px 0 14px">
         <button v-for="n in [10, 15, 25, 50]" :key="n" class="chip" :class="{ on: size === n }" @click="size = n">{{ n }}</button>
       </div>
-      <label class="row" style="gap: 8px; margin-bottom: 14px"><input id="psize" v-model="onlyNew" type="checkbox" /> Only questions I haven't seen · Sadece görmediklerim</label>
-      <button class="btn" @click="restart">Start mixed practice · Karışık başla</button>
+      <label class="row" style="gap: 8px; margin-bottom: 14px"><input id="psize" v-model="onlyNew" type="checkbox" /> Only questions I haven't seen</label>
+      <button class="btn" @click="restart">Start mixed practice</button>
     </div>
-    <h2 class="section">Or pick a topic · Ya da konu seçin</h2>
+    <h2 class="section">Or pick a topic</h2>
     <div class="chips" style="flex-wrap: wrap">
       <router-link v-for="t in topics" :key="t.id" :to="'/practice/' + t.id" class="chip" style="text-decoration: none; color: inherit">J{{ t.n }} {{ t.en }}</router-link>
     </div>

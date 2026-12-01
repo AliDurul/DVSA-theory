@@ -15,9 +15,8 @@ const sources = [
 
 <template>
   <div class="prose">
-    <h1>Sources · Kaynaklar</h1>
+    <h1>Sources</h1>
     <p>All lessons, questions and explanations in this app were written for it, based on the official sources below. The questions are <b>not</b> copies of the DVSA revision question bank, which is licensed material; they test the same knowledge in original words.</p>
-    <p class="muted">Bu uygulamadaki tüm dersler, sorular ve açıklamalar aşağıdaki resmi kaynaklara dayanılarak özgün olarak yazılmıştır. Sorular lisanslı DVSA soru bankasının kopyası değildir; aynı bilgiyi kendi ifadeleriyle ölçer.</p>
 
     <h2>Official sources</h2>
     <ul>
@@ -26,7 +25,7 @@ const sources = [
       </li>
     </ul>
 
-    <h2>The YouTube playlist · Video listesi</h2>
+    <h2>The YouTube playlist</h2>
     <p class="small">"Theory Test" playlist by DRIVING THEORY UK: one ~30-question video per DVSA topic. Every concept those videos cover (from their chapter titles) is covered by this app's lessons and questions. Watch them alongside each topic:</p>
     <ul>
       <li v-for="t in topics" :key="t.id">
@@ -35,7 +34,7 @@ const sources = [
       </li>
     </ul>
 
-    <h2>Licences · Lisanslar</h2>
+    <h2>Licences</h2>
     <p class="small">Road sign images and Highway Code information: Crown copyright, reproduced under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. This app is a study aid and is not affiliated with the DVSA, DVLA or DfT. Always check GOV.UK for the latest rules and fees.</p>
   </div>
 </template>

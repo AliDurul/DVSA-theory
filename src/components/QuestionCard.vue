@@ -64,7 +64,7 @@ const gotIt = computed(() => {
       </button>
     </div>
     <p class="qtext">{{ q.q }}</p>
-    <p v-if="q.multi" class="small" style="margin-top: -6px"><b>Mark {{ need === 2 ? 'TWO' : need }} answers</b> · {{ need }} cevap seçin</p>
+    <p v-if="q.multi" class="small" style="margin-top: -6px"><b>Mark {{ need === 2 ? 'TWO' : need }} answers</b></p>
     <div v-if="sign" class="qimg">
       <img :src="signImage[sign.id]" :alt="mode === 'review' || revealed ? sign.en : 'Road sign'" />
     </div>
