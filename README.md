@@ -1,24 +1,55 @@
-# todo-app
+# Theory Test Route — UK car theory test study app
 
-## Project setup
-```
-yarn install
+A responsive web app for preparing for the UK (DVSA) car theory test.
+
+- **14 topic lessons**: every DVSA category (Alertness → Vehicle loading). Each lesson has key facts,
+  Highway Code rule numbers, a test tip and related signs.
+- **470 practice questions**. 329 are original multiple-choice questions written from The Highway Code.
+  The other 141 are "What does this sign mean?" questions. Every answer has an explanation.
+- **Mock tests**: 50 questions / 57 minutes / pass mark 43, spread across all 14 topics. You can flag
+  questions, jump between them and review them at the end. Results are broken down by topic.
+  There is also a 30-question short version.
+- **141 official road signs** (Department for Transport images). They can be browsed by group or searched,
+  studied as flashcards, or tested in a sign quiz.
+- **Mistakes and flagged questions**: anything you get wrong comes back until you get it right.
+- **Hazard perception guide**: how the clips are scored, plus written scenario practice.
+- **Exam guide**: test-day checklist, a stopping-distance chart, a speed-limit table and 20 numbers to remember.
+- Progress is saved in the browser (localStorage). It works on phones, tablets and desktops, in light and dark mode.
+
+## Run it
+
+```bash
+npm install
+npm run dev           # development server
+npm run build         # production build in dist/
+npm run build:single  # one self-contained HTML file in dist-single/
+npm run validate      # check the question/lesson/sign data
 ```
 
-### Compiles and hot-reloads for development
+## Research and sources
+
+- `research/playlist-coverage.md` covers the YouTube playlist "Theory Test" (DRIVING THEORY UK). It lists the
+  15 videos and the concept behind each question (taken from the chapter titles), which was used as a coverage
+  checklist. The videos use the licensed DVSA question bank, so their questions are **not copied**. The app
+  covers the same knowledge with original questions instead.
+- Content is based on [The Highway Code](https://www.gov.uk/guidance/the-highway-code),
+  [Know Your Traffic Signs](https://www.gov.uk/government/publications/know-your-traffic-signs),
+  [GOV.UK theory test pages](https://www.gov.uk/theory-test) and the
+  [legal theory test syllabus](https://www.legislation.gov.uk/uksi/1999/2864/schedule/7).
+- Sign images come from the [DfT traffic sign images](https://www.gov.uk/guidance/traffic-sign-images)
+  archives. They are Crown copyright, reproduced under the Open Government Licence v3.0. To rebuild them, download
+  the JPG zips, unzip them into one folder and run `python3 scripts/prepare-signs.py <folder>`.
+
+## Project layout
+
 ```
-yarn serve
+src/data/topics.js          14 DVSA topics (+ matching playlist video)
+src/data/lessons/           lesson text
+src/data/questions/         one file per topic; index.js builds mock tests and sign questions
+src/data/signs.js           sign list with DfT diagram numbers and meanings
+src/assets/signs/           sign images
+src/views/                  Home, Topics, Lesson, Practice, Mock, Signs, Review, Hazard, Guide, Sources
+scripts/validate-data.mjs   data checks
 ```
 
-### Compiles and minifies for production
-```
-yarn build
-```
-
-### Lints and fixes files
-```
-yarn lint
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+This is a study aid. It is not affiliated with the DVSA, DVLA or DfT. Check GOV.UK for current rules and fees.
