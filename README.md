@@ -26,6 +26,25 @@ npm run build:single  # one self-contained HTML file in dist-single/
 npm run validate      # check the question/lesson/sign data
 ```
 
+## Deploy to Vercel
+
+The repo is ready for Vercel. `vercel.json` sets the build: install with `npm ci`, run `npm run validate`, then
+`npm run build`, and serve `dist/`. The app uses hash routing (`/#/mock`), so no rewrites are needed.
+
+One-time setup:
+
+1. In Vercel, choose **Add New → Project → Import** and pick this GitHub repository, then press **Deploy**.
+   The build settings come from `vercel.json`.
+2. After that, every push to `main` deploys to production, and every pull request gets its own preview URL.
+   A data error found by `npm run validate` fails the build, so a broken question never goes live.
+
+### Vercel MCP
+
+`.mcp.json` registers Vercel's official MCP server (`https://mcp.vercel.com`). It lets Claude Code list projects,
+check deployment status and read build logs. It asks you to sign in to Vercel the first time it is used.
+In Claude on the web, connect the **Vercel** connector at <https://claude.ai/customize/connectors> instead. It
+becomes available in sessions started after you connect it.
+
 ## Research and sources
 
 - `research/playlist-coverage.md` covers the YouTube playlist "Theory Test" (DRIVING THEORY UK). It lists the
