@@ -142,7 +142,7 @@ onBeforeUnmount(() => clearInterval(timer))
 
     <QuestionCard :key="cur" v-model:picked="answers[cur]" :q="items[cur]" mode="exam" />
 
-    <div class="row between" style="margin-top: 18px; max-width: 760px">
+    <div class="row between actionbar" style="margin-top: 18px; max-width: 760px">
       <button class="btn ghost" :disabled="cur === 0" @click="go(cur - 1)">← Previous</button>
       <button v-if="cur < items.length - 1" class="btn" @click="go(cur + 1)">Next →</button>
       <button v-else class="btn green" @click="confirmEnd = true">Review &amp; finish</button>

@@ -62,7 +62,7 @@ function retryWrong() {
 
     <QuestionCard :key="current.id + i" v-model:picked="picked" :q="current" mode="practice" :revealed="revealed" @submit="submit" />
 
-    <div class="row" style="margin-top: 16px">
+    <div class="row actionbar" style="margin-top: 16px">
       <button v-if="!revealed && current.multi" class="btn" :disabled="picked.length !== current.correct.length" @click="submit(picked)">Check</button>
       <button v-if="revealed" class="btn" @click="next">{{ i + 1 >= items.length ? 'See results' : 'Next' }} →</button>
     </div>
