@@ -4,6 +4,7 @@ import { topics } from '../src/data/topics.js'
 import { signs, signGroups } from '../src/data/signs.js'
 import { lessons } from '../src/data/lessons/index.js'
 import { signInfo } from '../src/data/signInfo.js'
+import { hazardClips } from '../src/data/hazardClips.js'
 
 // questions/index.js uses only plain imports, so it can be loaded directly in Node.
 const { questions, questionsByTopic } = await import('../src/data/questions/index.js')
@@ -54,9 +55,27 @@ for (const t of topics) {
   if (n < 15) err(`topic ${t.id}: only ${n} questions`)
 }
 
+// Hazard perception clips
+const clipIds = new Set()
+for (const c of hazardClips) {
+  if (clipIds.has(c.id)) err(`duplicate clip id ${c.id}`)
+  clipIds.add(c.id)
+  if (c.source === 'youtube') {
+    if (!/^[\w-]{11}$/.test(c.youtubeId || '')) err(`clip ${c.id}: bad youtubeId`)
+    if ((c.ytStart == null) !== (c.ytEnd == null)) err(`clip ${c.id}: set both ytStart and ytEnd`)
+    if (c.ytStart != null && !(c.ytEnd > c.ytStart)) err(`clip ${c.id}: ytEnd must be after ytStart`)
+  } else if (!existsSync(new URL(`../public/${c.file}`, import.meta.url))) err(`clip ${c.id}: file public/${c.file} missing`)
+  const len = c.source === 'youtube' && c.ytEnd != null ? c.ytEnd - c.ytStart : Infinity
+  for (const h of c.hazards || []) {
+    if (!(h.start >= 0 && h.end > h.start)) err(`clip ${c.id}: hazard window ${h.start}-${h.end} is invalid`)
+    if (h.end > len) err(`clip ${c.id}: hazard window ends after the clip`)
+    if (!h.label || !h.explain) err(`clip ${c.id}: hazard needs a label and an explanation`)
+  }
+}
+
 const counts = topics.map((t) => `${t.id}: ${questionsByTopic[t.id].length}`).join(', ')
 console.log(`${questions.length} questions (${counts})`)
-console.log(`${signs.length} signs in ${signGroups.length} groups, ${Object.keys(lessons).length} lessons`)
+console.log(`${signs.length} signs in ${signGroups.length} groups, ${Object.keys(lessons).length} lessons, ${hazardClips.length} hazard clips`)
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):\n- ` + errors.join('\n- '))
   process.exit(1)

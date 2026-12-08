@@ -1,6 +1,10 @@
 <script setup>
 import { ref } from 'vue'
 import QuizRunner from '../components/QuizRunner.vue'
+import { hazardClips, clipIsReady } from '../data/hazardClips.js'
+import { progress } from '../composables/useProgress.js'
+
+const clips = hazardClips.filter((c) => !c.hidden)
 
 const window5 = [
   { pts: 5, label: 'Earliest — hazard starts to develop' },
@@ -51,6 +55,24 @@ const run = ref(0)
     <p class="muted" style="max-width: 66ch">
       The second part of the theory test: 14 video clips (CGI, everyday road scenes). You click when you see a hazard developing. Pass mark 44 out of 75.
     </p>
+
+    <section class="section">
+      <h2>Practice clips</h2>
+      <p class="small muted" style="max-width: 70ch">Watch a real road clip and click when a hazard starts to develop. You get 5 to 1 points depending on how early you click, just like the test.</p>
+      <div class="hp-cards">
+        <div v-for="c in clips" :key="c.id" class="card">
+          <h3 style="margin-bottom: 4px">{{ c.title }}</h3>
+          <p class="small muted" style="margin: 0 0 10px">
+            <template v-if="clipIsReady(c)">{{ c.hazards.length }} hazard{{ c.hazards.length > 1 ? 's' : '' }} · {{ c.source === 'youtube' ? 'YouTube' : 'video' }}</template>
+            <template v-else>Timing not set yet</template>
+            <template v-if="progress.hazard[c.id]"> · best {{ progress.hazard[c.id].best }}/{{ progress.hazard[c.id].max }}</template>
+          </p>
+          <router-link v-if="clipIsReady(c)" class="btn small" :to="'/hazard/clip/' + c.id">Start</router-link>
+          <router-link v-else class="btn small ghost" :to="'/hazard/editor?clip=' + c.id">Set timing in editor</router-link>
+        </div>
+      </div>
+      <p class="small" style="margin-top: 10px"><router-link to="/hazard/editor">Clip editor</router-link> · add your own recordings and mark their hazards.</p>
+    </section>
 
     <section class="section panel">
       <h2>How each hazard is scored</h2>

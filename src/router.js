@@ -10,6 +10,8 @@ const routes = [
   { path: '/signs', name: 'signs', component: () => import('./views/Signs.vue') },
   { path: '/review', name: 'review', component: () => import('./views/Review.vue') },
   { path: '/hazard', name: 'hazard', component: () => import('./views/Hazard.vue') },
+  { path: '/hazard/clip/:id', name: 'hazard-clip', component: () => import('./views/HazardClip.vue'), props: true },
+  { path: '/hazard/editor', name: 'hazard-editor', component: () => import('./views/HazardEditor.vue') },
   { path: '/guide', name: 'guide', component: () => import('./views/Guide.vue') },
   { path: '/sources', name: 'sources', component: () => import('./views/Sources.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' }

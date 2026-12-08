@@ -9,7 +9,8 @@
     "build": "vite build",
     "build:single": "vite build --mode single",
     "preview": "vite preview",
-    "validate": "node scripts/validate-data.mjs"
+    "validate": "node scripts/validate-data.mjs",
+    "test:hazard": "node scripts/test-hazard-score.mjs"
   },
   "dependencies": {
     "vue": "^3.5.13",
