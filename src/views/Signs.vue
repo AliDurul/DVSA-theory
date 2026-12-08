@@ -5,6 +5,8 @@ import { signImage } from '../data/signImages.js'
 import { questionById, shuffle } from '../data/questions/index.js'
 import { recordSign } from '../composables/useProgress.js'
 import SignTile from '../components/SignTile.vue'
+import SignDetail from '../components/SignDetail.vue'
+import { signInfo } from '../data/signInfo.js'
 import QuizRunner from '../components/QuizRunner.vue'
 
 const tab = ref('gallery')
@@ -50,6 +52,11 @@ function startQuiz() {
   tab.value = 'quiz'
 }
 const groupName = (id) => signGroups.find((g) => g.id === id)
+
+// Detail sheet: Previous/Next follow the order the gallery shows the signs in.
+const shownOrder = computed(() => groupsShown.value.flatMap((g) => filtered.value.filter((s) => s.group === g.id)))
+const detailIndex = ref(-1)
+const openDetail = (s) => (detailIndex.value = shownOrder.value.indexOf(s))
 </script>
 
 <template>
@@ -81,20 +88,22 @@ const groupName = (id) => signGroups.find((g) => g.id === id)
         {{ g.ruleEn }}
       </p>
       <div class="signgrid">
-        <SignTile v-for="s in filtered.filter((x) => x.group === g.id)" :key="s.id" :sign="s" />
+        <SignTile v-for="s in filtered.filter((x) => x.group === g.id)" :key="s.id" :sign="s" @open="openDetail(s)" />
       </div>
     </section>
     <p v-if="!filtered.length" class="muted">No signs match.</p>
+    <SignDetail v-model:index="detailIndex" :list="shownOrder" />
   </div>
 
   <!-- Flashcards -->
   <div v-else-if="tab === 'cards' && deck.length">
-    <p class="small muted num" style="text-align: center">Card {{ card + 1 }} of {{ deck.length }} · tap the card to reveal · karta dokunun</p>
+    <p class="small muted num" style="text-align: center">Card {{ card + 1 }} of {{ deck.length }} · tap the card to reveal</p>
     <button class="flashcard" style="width: 100%" :aria-label="flipped ? deck[card].en : 'Show meaning'" @click="flipped = !flipped">
       <img :src="signImage[deck[card].id]" alt="" />
       <template v-if="flipped">
         <b style="font-size: 20px">{{ deck[card].en }}</b>
         <span class="tag">{{ groupName(deck[card].group)?.en }}</span>
+        <span style="font-size: 16px; line-height: 1.5; text-align: left">{{ signInfo[deck[card].id] }}</span>
       </template>
       <span v-else class="muted">What does it mean?</span>
     </button>

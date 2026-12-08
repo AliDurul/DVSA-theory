@@ -1,16 +1,18 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { topicById, topics, youtube } from '../data/topics.js'
 import { lessons } from '../data/lessons/index.js'
 import { signById } from '../data/signs.js'
 import { questionsByTopic } from '../data/questions/index.js'
 import { progress, markLessonRead } from '../composables/useProgress.js'
 import SignTile from '../components/SignTile.vue'
+import SignDetail from '../components/SignDetail.vue'
 
 const props = defineProps({ id: { type: String, required: true } })
 
 const topic = computed(() => topicById[props.id])
 const lesson = computed(() => lessons[props.id])
+const detailIndex = ref(-1)
 const related = computed(() => (lesson.value?.signs || []).map((s) => signById[s]).filter(Boolean))
 const idx = computed(() => topics.findIndex((t) => t.id === props.id))
 const nextT = computed(() => topics[idx.value + 1])
@@ -47,8 +49,9 @@ const read = computed(() => progress.lessonsRead.includes(props.id))
     <section v-if="related.length">
       <h2>Signs for this topic</h2>
       <div class="signgrid">
-        <SignTile v-for="s in related" :key="s.id" :sign="s" />
+        <SignTile v-for="(s, i) in related" :key="s.id" :sign="s" @open="detailIndex = i" />
       </div>
+      <SignDetail v-model:index="detailIndex" :list="related" />
     </section>
 
     <section class="section panel">

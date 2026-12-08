@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { topics } from '../src/data/topics.js'
 import { signs, signGroups } from '../src/data/signs.js'
 import { lessons } from '../src/data/lessons/index.js'
+import { signInfo } from '../src/data/signInfo.js'
 
 // questions/index.js uses only plain imports, so it can be loaded directly in Node.
 const { questions, questionsByTopic } = await import('../src/data/questions/index.js')
@@ -19,8 +20,11 @@ for (const s of signs) {
   seenSign.add(s.id)
   if (!signGroups.some((g) => g.id === s.group)) err(`sign ${s.id}: unknown group ${s.group}`)
   if (!s.en) err(`sign ${s.id}: missing text`)
+  if (!signInfo[s.id] || signInfo[s.id].length < 60) err(`sign ${s.id}: missing or too short explanation in signInfo.js`)
   if (!existsSync(imgPath(s.id))) err(`sign ${s.id}: image missing (run scripts/prepare-signs.py)`)
 }
+
+for (const id of Object.keys(signInfo)) if (!signIds.has(id)) err(`signInfo.js: unknown sign ${id}`)
 
 // Questions
 const seen = new Set()
