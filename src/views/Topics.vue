@@ -19,7 +19,7 @@ const rows = computed(() => topics.map((t) => ({ ...t, ...topicStats(questionsBy
         <span class="route-no num">J{{ t.n }}</span>
         <div style="flex: 1">
           <h3 style="margin-bottom: 2px">{{ t.en }}</h3>
-          <p class="small muted" style="margin: 0">{{ t.total }} questions</p>
+          <p class="small muted num" style="margin: 0">{{ t.total }} questions · <template v-if="t.answered === t.total">all seen ✓</template><template v-else>{{ t.answered }} seen</template></p>
         </div>
         <span v-if="t.answered" class="tag num" :class="t.pct >= 86 ? 'green' : t.pct >= 60 ? 'amber' : 'red'">{{ t.pct }}%</span>
       </div>
@@ -27,6 +27,7 @@ const rows = computed(() => topics.map((t) => ({ ...t, ...topicStats(questionsBy
       <div class="row">
         <router-link class="btn small" :to="'/topics/' + t.id">{{ t.read ? '✓ ' : '' }}Lesson</router-link>
         <router-link class="btn small ghost" :to="'/practice/' + t.id">Practise</router-link>
+        <router-link class="btn small ghost num" :to="'/practice/' + t.id + '?n=all'">All {{ t.total }}</router-link>
       </div>
     </div>
   </div>

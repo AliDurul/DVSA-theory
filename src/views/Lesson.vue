@@ -17,6 +17,7 @@ const related = computed(() => (lesson.value?.signs || []).map((s) => signById[s
 const idx = computed(() => topics.findIndex((t) => t.id === props.id))
 const nextT = computed(() => topics[idx.value + 1])
 const prevT = computed(() => topics[idx.value - 1])
+const seen = computed(() => questionsByTopic[props.id].filter((q) => progress.answers[q.id]).length)
 const read = computed(() => progress.lessonsRead.includes(props.id))
 </script>
 
@@ -56,7 +57,7 @@ const read = computed(() => progress.lessonsRead.includes(props.id))
 
     <section class="section panel">
       <h2>Now test yourself</h2>
-      <p class="small">{{ questionsByTopic[id].length }} questions in this topic.
+      <p class="small">{{ questionsByTopic[id].length }} questions in this topic · {{ seen }} seen.
         <a :href="youtube(topic.video)" target="_blank" rel="noopener">Watch the playlist video for this topic ↗</a>
         <template v-if="topic.video2"> · <a :href="youtube(topic.video2)" target="_blank" rel="noopener">second video ↗</a></template>
       </p>
