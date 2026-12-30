@@ -71,11 +71,11 @@ function restart() {
         <button v-for="n in topicSizes" :key="n" class="chip num" :class="{ on: size === n }" @click="size = n">{{ n }}</button>
         <button class="chip num" :class="{ on: size === 'all' }" @click="size = 'all'">All {{ stats.total }}</button>
       </div>
-      <label class="row" style="gap: 8px; margin-bottom: 14px" :class="{ muted: !unseen }">
-        <input v-model="onlyNew" type="checkbox" :disabled="!unseen" />
-        <span v-if="unseen">Only questions I haven't seen ({{ unseen }} left)</span>
-        <span v-else>You've seen every question in this topic ✓</span>
+      <label v-if="unseen" class="check">
+        <input v-model="onlyNew" type="checkbox" />
+        <span>Only questions I haven't seen ({{ unseen }} left)</span>
       </label>
+      <p v-else class="all-seen"><span class="pass" aria-hidden="true">✓</span> You've seen every question in this topic</p>
       <p class="small muted">Questions you haven't seen come first, then the ones you got wrong last time.</p>
       <button class="btn" @click="restart">Start</button>
     </div>
@@ -90,7 +90,7 @@ function restart() {
       <div class="chips" style="margin: 8px 0 14px">
         <button v-for="n in [10, 15, 25, 50]" :key="n" class="chip" :class="{ on: size === n }" @click="size = n">{{ n }}</button>
       </div>
-      <label class="row" style="gap: 8px; margin-bottom: 14px"><input v-model="onlyNew" type="checkbox" /> Only questions I haven't seen</label>
+      <label class="check"><input v-model="onlyNew" type="checkbox" /><span>Only questions I haven't seen</span></label>
       <button class="btn" @click="restart">Start mixed practice</button>
     </div>
     <h2 class="section">Or pick a topic</h2>
