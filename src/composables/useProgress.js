@@ -28,7 +28,9 @@ export const progress = reactive({
   // lesson ids read
   lessonsRead: saved.lessonsRead || [],
   // sign id -> { seen, correct }
-  signs: saved.signs || {}
+  signs: saved.signs || {},
+  // clip id -> { best, max, attempts, last }
+  hazard: saved.hazard || {}
 })
 
 watch(
@@ -67,6 +69,15 @@ export function recordSign(id, isCorrect) {
   progress.signs[id] = s
 }
 
+export function recordHazard(id, score, max) {
+  const h = progress.hazard[id] || { best: 0, max, attempts: 0, last: 0 }
+  h.attempts++
+  h.last = score
+  h.max = max
+  h.best = Math.max(h.best, score)
+  progress.hazard[id] = h
+}
+
 export function markLessonRead(id) {
   if (!progress.lessonsRead.includes(id)) progress.lessonsRead.push(id)
 }
@@ -78,6 +89,7 @@ export function resetProgress() {
   progress.exams = []
   progress.lessonsRead = []
   progress.signs = {}
+  progress.hazard = {}
 }
 
 // Per-topic stats from the latest answer to each question.

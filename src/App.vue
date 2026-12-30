@@ -17,7 +17,7 @@ const nav = [
   { to: '/mock', en: 'Mock test', icon: 'mock' },
   { to: '/signs', en: 'Signs', icon: 'signs' },
   { to: '/review', en: 'Mistakes' },
-  { to: '/hazard', en: 'Hazard perception' },
+  { to: '/hazard', en: 'Hazard perception', match: ['/hazard'] },
   { to: '/guide', en: 'Exam guide & tables' },
   { to: '/sources', en: 'Sources' }
 ]
