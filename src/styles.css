@@ -247,3 +247,10 @@ dialog.sheet::backdrop { background: rgb(8 14 24 / 0.55); }
 .hp-click { position: absolute; top: 4px; transform: translateX(-50%); color: var(--red); font-size: 18px; line-height: 1; text-shadow: 0 0 2px var(--bg); }
 .hp-now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
 .hp-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+
+/* Checkbox with its text on one line (text wraps beside the box, not under it) */
+.check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin-bottom: 14px; }
+.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); cursor: pointer; }
+.check span { flex: 1; }
+.all-seen { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 14px; }
+.all-seen .pass { font-weight: 800; }
