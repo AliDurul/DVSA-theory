@@ -4,6 +4,7 @@ import { topics } from '../data/topics.js'
 import { questions, questionsByTopic } from '../data/questions/index.js'
 import { signs } from '../data/signs.js'
 import { progress, topicStats } from '../composables/useProgress.js'
+import { install, canOffer, openInstall } from '../composables/useInstall.js'
 
 const stats = computed(() =>
   topics.map((t) => {
@@ -83,6 +84,16 @@ const nextTopic = computed(() => {
       <div class="stat"><b class="num">{{ progress.mistakes.length }}</b><span>mistakes to fix</span></div>
       <div class="stat"><b class="num">{{ signsKnown }}/{{ signs.length }}</b><span>signs recognised</span></div>
       <div class="stat"><b class="num">{{ progress.exams.length }}</b><span>mock tests taken</span></div>
+    </div>
+  </section>
+
+  <section v-if="canOffer()" class="section">
+    <div class="card row between" style="gap: 12px">
+      <div style="flex: 1 1 260px">
+        <h3 style="margin-bottom: 2px">Install the app</h3>
+        <p class="small muted" style="margin: 0">Add Theory Route to your Home Screen. It opens full screen and works offline.</p>
+      </div>
+      <button class="btn small" @click="openInstall">{{ install.canPrompt ? 'Install' : 'How to install' }}</button>
     </div>
   </section>
 

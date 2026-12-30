@@ -1,5 +1,6 @@
 <script setup>
 import { useRoute } from 'vue-router'
+import InstallPrompt from './components/InstallPrompt.vue'
 
 const route = useRoute()
 
@@ -50,6 +51,7 @@ const isActive = (item) => item.match && item.match.some((p) => route.path.start
     <main class="main">
       <router-view :key="route.fullPath" />
     </main>
+    <InstallPrompt />
 
     <nav class="tabbar" aria-label="Tabs">
       <router-link v-for="t in tabs" :key="t.en" :to="t.to" :class="{ active: isActive(t) }">

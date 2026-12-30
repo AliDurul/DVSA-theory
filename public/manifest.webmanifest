@@ -1,0 +1,17 @@
+{
+  "name": "Theory Test Route",
+  "short_name": "Theory Route",
+  "description": "UK car theory test study: lessons, practice questions, mock tests, road signs and hazard perception.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1d4f91",
+  "background_color": "#0c1420",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
